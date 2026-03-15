@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour Trading | Premium</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#000,#0d0d0d,#000);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* background animation */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:radial-gradient(circle,rgba(255,215,0,0.08) 1px, transparent 1px);
+background-size:40px 40px;
+animation:moveBg 20s linear infinite;
+}
+
+@keyframes moveBg{
+0%{transform:translate(0,0)}
+100%{transform:translate(-200px,-200px)}
+}
+
+/* header */
+
+header{
+padding:20px;
+font-size:30px;
+font-weight:bold;
+color:gold;
+letter-spacing:3px;
+text-shadow:0 0 15px gold;
+}
+
+/* hero */
+
+.hero{
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:45px;
+color:gold;
+text-shadow:0 0 25px gold;
+}
+
+.hero p{
+margin-top:10px;
+font-size:20px;
+color:#ccc;
+}
+
+/* bonus */
+
+.bonus{
+margin-top:25px;
+display:inline-block;
+padding:12px 25px;
+background:linear-gradient(45deg,#ffd700,#ffae00);
+color:black;
+border-radius:10px;
+font-weight:bold;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 10px gold;}
+50%{box-shadow:0 0 25px gold;}
+100%{box-shadow:0 0 10px gold;}
+}
+
+/* buttons */
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:15px 40px;
+border-radius:40px;
+background:gold;
+color:black;
+font-size:18px;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+background:white;
+}
+
+.telegram{
+display:inline-block;
+margin-top:15px;
+padding:14px 35px;
+border-radius:40px;
+background:#0088cc;
+color:white;
+font-size:18px;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+}
+
+.telegram:hover{
+background:#00aaff;
+transform:scale(1.1);
+}
+
+/* features */
+
+.features{
+margin-top:80px;
+padding:40px 20px;
+background:#0a0a0a;
+}
+
+.features h2{
+color:gold;
+margin-bottom:30px;
+font-size:30px;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+max-width:900px;
+margin:auto;
+}
+
+.feature{
+background:#111;
+border:1px solid gold;
+padding:20px;
+border-radius:10px;
+font-size:18px;
+transition:.3s;
+}
+
+.feature:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px gold;
+}
+
+/* popup */
+
+.popup{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#111;
+border:1px solid gold;
+padding:12px 18px;
+border-radius:10px;
+font-size:14px;
+}
+
+/* floating telegram */
+
+.float-telegram{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#0088cc;
+padding:15px 18px;
+border-radius:50%;
+font-size:20px;
+color:white;
+text-decoration:none;
+box-shadow:0 0 15px #0088cc;
+}
+
+/* footer */
+
+footer{
+margin-top:80px;
+padding:20px;
+color:#aaa;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+👑 COLOUR TRADING
+</header>
+
+<div class="hero">
+
+<h1>Play & Win Daily</h1>
+
+<p>Predict the colour and win real rewards instantly</p>
+
+<div class="bonus">
+🎁 ₹100 Register Bonus
+</div>
+
+<br>
+
+<a href="https://shorturl.at/8ClIt" class="btn">Register Now</a>
+
+<br>
+
+<a href="https://t.me/tradetehejdjn" class="telegram">
+📲 Join Telegram
+</a>
+
+</div>
+
+<!-- Features -->
+
+<div class="features">
+
+<h2>🔥 Platform Features</h2>
+
+<div class="feature-grid">
+
+<div class="feature">⚡ Fast Colour Prediction</div>
+
+<div class="feature">💰 Instant Withdraw</div>
+
+<div class="feature">🎁 ₹100 Register Bonus</div>
+
+<div class="feature">🔒 Secure Platform</div>
+
+<div class="feature">📲 Telegram Support</div>
+
+<div class="feature">🎮 Easy To Play</div>
+
+</div>
+
+</div>
+
+<!-- win popup -->
+
+<div class="popup" id="winPopup">
+🎉 Rahul won ₹5,000
+</div>
+
+<!-- floating telegram -->
+
+<a href="https://t.me/tradetehejdjn" class="float-telegram">
+✈
+</a>
+
+<footer>
+© 2026 Colour Trading | All Rights Reserved
+</footer>
+
+<script>
+
+let players=["Aman","Rahul","Vikas","Sahil","Rohit","Arjun","Deepak","Karan"];
+let amounts=["₹500","₹1200","₹8500","₹3000","₹750","₹4200"];
+
+setInterval(()=>{
+
+let name=players[Math.floor(Math.random()*players.length)];
+let amount=amounts[Math.floor(Math.random()*amounts.length)];
+
+document.getElementById("winPopup").innerHTML=
+"🎉 "+name+" just won "+amount;
+
+},4000)
+
+</script>
+
+</body>
+</html>
